@@ -1,0 +1,271 @@
+{
+  "budget": 896,
+  "big_profile": {
+    "row_count": 80000,
+    "page_rows": 160,
+    "budget": 131072
+  },
+  "generations": {
+    "2026a": {
+      "pages": {
+        "aa": {
+          "tensor": "gen0_a",
+          "type": "int8",
+          "scale": 0.03125,
+          "zero": -2
+        },
+        "bb": {
+          "tensor": "gen0_b",
+          "type": "float32"
+        }
+      },
+      "each_row_error": {
+        "aa": [
+          0.006186796352267265,
+          0.005786372348666191,
+          0.005173815414309502,
+          0.005543423816561699,
+          0.00630958192050457,
+          0.006590677425265312,
+          0.00972418300807476,
+          0.005269361659884453,
+          0.00700695626437664,
+          0.008678032085299492,
+          0.005028225481510162,
+          0.008310986682772636
+        ]
+      },
+      "originals": {
+        "origin_00": {
+          "source": "aa",
+          "rows": [
+            0,
+            3,
+            4
+          ]
+        },
+        "origin_01": {
+          "source": "aa",
+          "rows": [
+            0
+          ]
+        },
+        "origin_02": {
+          "source": "aa",
+          "rows": [
+            3
+          ]
+        }
+      },
+      "rows": {
+        "lab:oxide": [
+          "aa",
+          0
+        ],
+        "lab:NA": [
+          "aa",
+          3
+        ],
+        "public:basalt": [
+          "bb",
+          1
+        ],
+        "public:oxide": [
+          "bb",
+          2
+        ]
+      },
+      "aliases": {
+        "lab:ox": "lab:oxide",
+        "lab:oxid": "lab:oxide"
+      }
+    },
+    "2026b": {
+      "pages": {
+        "a2": {
+          "tensor": "gen1_a",
+          "type": "int8",
+          "scale": 0.0625,
+          "zero": 1
+        },
+        "b2": {
+          "tensor": "gen1_b",
+          "type": "float32"
+        }
+      },
+      "each_row_error": {
+        "a2": [
+          0.006000114604830742,
+          0.006583763286471367,
+          0.009261680766940117,
+          0.008391929790377617
+        ]
+      },
+      "originals": {
+        "origin_10": {
+          "source": "a2",
+          "rows": [
+            2
+          ]
+        }
+      },
+      "rows": {
+        "lab:oxide": [
+          "b2",
+          3
+        ],
+        "lab:NA": [
+          "a2",
+          2
+        ],
+        "public:basalt": [
+          "b2",
+          0
+        ],
+        "public:oxide": [
+          "b2",
+          1
+        ]
+      },
+      "aliases": {
+        "lab:ox": "public:oxide",
+        "lab:oxid": "lab:oxide"
+      }
+    }
+  },
+  "bags": {
+    "b0": [
+      [
+        "lab",
+        "ox",
+        1
+      ],
+      [
+        "lab",
+        "oxid",
+        3
+      ],
+      [
+        "lab",
+        "NA",
+        2
+      ],
+      [
+        "lab",
+        "missing",
+        3
+      ],
+      [
+        "lab",
+        "basalt",
+        1
+      ]
+    ],
+    "b1": [
+      [
+        "lab",
+        "oxide",
+        0
+      ],
+      [
+        "lab",
+        "basalt",
+        0
+      ]
+    ],
+    "b2": [
+      [
+        "lab",
+        "nowhere",
+        1
+      ]
+    ]
+  },
+  "events": [
+    {
+      "op": "open",
+      "reader": "hold",
+      "generation": "2026a"
+    },
+    {
+      "op": "bag",
+      "reader": "hold",
+      "bag": "b0",
+      "mode": "mean"
+    },
+    {
+      "op": "load",
+      "page": "b2",
+      "returned_generation": "2026a",
+      "returned_page": "bb"
+    },
+    {
+      "op": "publish",
+      "generation": "2026b"
+    },
+    {
+      "op": "load",
+      "page": "b2",
+      "returned_generation": "2026b",
+      "returned_page": "b2"
+    },
+    {
+      "op": "publish",
+      "generation": "2026b"
+    },
+    {
+      "op": "open",
+      "reader": "fresh",
+      "generation": "2026b"
+    },
+    {
+      "op": "bag",
+      "reader": "fresh",
+      "bag": "b0",
+      "mode": "mean"
+    },
+    {
+      "op": "load",
+      "page": "origin_10",
+      "returned_generation": "2026a",
+      "returned_page": "origin_02"
+    },
+    {
+      "op": "bag",
+      "reader": "fresh",
+      "bag": "b0",
+      "mode": "mean",
+      "max_error": 0.0
+    },
+    {
+      "op": "bag",
+      "reader": "hold",
+      "bag": "b0",
+      "mode": "sum",
+      "max_error": 0.007
+    },
+    {
+      "op": "load",
+      "page": "origin_10",
+      "returned_generation": "2026b",
+      "returned_page": "origin_10"
+    },
+    {
+      "op": "bag",
+      "reader": "fresh",
+      "bag": "b0",
+      "mode": "mean",
+      "max_error": 0.0
+    },
+    {
+      "op": "close",
+      "reader": "hold"
+    },
+    {
+      "op": "bag",
+      "reader": "fresh",
+      "bag": "b1",
+      "mode": "mean"
+    }
+  ]
+}
