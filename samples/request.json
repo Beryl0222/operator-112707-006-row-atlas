@@ -12,11 +12,13 @@
           "tensor": "gen0_a",
           "type": "int8",
           "scale": 0.03125,
-          "zero": -2
+          "zero": -2,
+          "content_id": "d20640219d23d5623297c56b08a918b252df5b147f84d1d5734088b3c7f9150e"
         },
         "bb": {
           "tensor": "gen0_b",
-          "type": "float32"
+          "type": "float32",
+          "content_id": "71f428a0ca2be0246e3f5aed9451dd0c9b36bb41959ce4f08a343a1bf69579a4"
         }
       },
       "each_row_error": {
@@ -42,19 +44,22 @@
             0,
             3,
             4
-          ]
+          ],
+          "content_id": "a20a2e7eb14c3cfbecfab9c38cb710eab79292e95dddeaef08ec2e54ba5e4218"
         },
         "origin_01": {
           "source": "aa",
           "rows": [
             0
-          ]
+          ],
+          "content_id": "b488289a98e94a7b8fe73b9e837cb6addc7afeafc629bdb7e5f579e08956e1b2"
         },
         "origin_02": {
           "source": "aa",
           "rows": [
             3
-          ]
+          ],
+          "content_id": "fef70385b2a728cb1ee539c892ea9fd48110a4f01107f3fedfe1f40d06aae833"
         }
       },
       "rows": {
@@ -86,11 +91,13 @@
           "tensor": "gen1_a",
           "type": "int8",
           "scale": 0.0625,
-          "zero": 1
+          "zero": 1,
+          "content_id": "02f7dd10cc8b40de3510bc16f4584bd7bd8d8dd2da301d4e9eac7ed2137d5760"
         },
         "b2": {
           "tensor": "gen1_b",
-          "type": "float32"
+          "type": "float32",
+          "content_id": "c70c0e9d877c7f7a892d5c908197bedde58bb18fd0b774ca1893979b078eae58"
         }
       },
       "each_row_error": {
@@ -106,7 +113,8 @@
           "source": "a2",
           "rows": [
             2
-          ]
+          ],
+          "content_id": "3af94775e2d65fcfccbbbe0ec56a6eae7f6516aa2cec17829dc5a091059a6ca6"
         }
       },
       "rows": {
@@ -197,7 +205,8 @@
       "op": "load",
       "page": "b2",
       "returned_generation": "2026a",
-      "returned_page": "bb"
+      "returned_page": "bb",
+      "returned_content_id": "71f428a0ca2be0246e3f5aed9451dd0c9b36bb41959ce4f08a343a1bf69579a4"
     },
     {
       "op": "publish",
@@ -207,7 +216,8 @@
       "op": "load",
       "page": "b2",
       "returned_generation": "2026b",
-      "returned_page": "b2"
+      "returned_page": "b2",
+      "returned_content_id": "c70c0e9d877c7f7a892d5c908197bedde58bb18fd0b774ca1893979b078eae58"
     },
     {
       "op": "publish",
@@ -228,7 +238,8 @@
       "op": "load",
       "page": "origin_10",
       "returned_generation": "2026a",
-      "returned_page": "origin_02"
+      "returned_page": "origin_02",
+      "returned_content_id": "fef70385b2a728cb1ee539c892ea9fd48110a4f01107f3fedfe1f40d06aae833"
     },
     {
       "op": "bag",
@@ -255,7 +266,23 @@
       "op": "load",
       "page": "origin_10",
       "returned_generation": "2026b",
-      "returned_page": "origin_10"
+      "returned_page": "origin_10",
+      "returned_content_id": "fe14fc10b664c37abd9aa777cad9ac41510c8eeba6e423fc5d4f76946a910905",
+      "returned_tensor": "origin_changed"
+    },
+    {
+      "op": "bag",
+      "reader": "fresh",
+      "bag": "b0",
+      "mode": "mean",
+      "max_error": 0.0
+    },
+    {
+      "op": "load",
+      "page": "origin_10",
+      "returned_generation": "2026b",
+      "returned_page": "origin_10",
+      "returned_content_id": "3af94775e2d65fcfccbbbe0ec56a6eae7f6516aa2cec17829dc5a091059a6ca6"
     },
     {
       "op": "bag",

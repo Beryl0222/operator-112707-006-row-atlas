@@ -23,5 +23,10 @@ class MaterialTests(unittest.TestCase):
         self.assertNotEqual(loads[2]['page'],loads[2]['returned_page'])
         self.assertEqual(before['originals']['origin_00']['rows'][:2], [0,3])
         self.assertGreater(self.arrays['origin_00'].nbytes,self.arrays['origin_01'].nbytes)
+        malformed = next(event for event in loads if 'returned_tensor' in event)
+        expected = after['originals'][malformed['page']]
+        self.assertEqual(malformed['page'], malformed['returned_page'])
+        self.assertNotEqual(malformed['returned_content_id'], expected['content_id'])
+        self.assertFalse(np.array_equal(self.arrays['origin_changed'], self.arrays['origin_10']))
         self.assertGreater(self.arrays['rowbank'].nbytes,self.data['big_profile']['budget'])
 
