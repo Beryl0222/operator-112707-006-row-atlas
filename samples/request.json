@@ -242,6 +242,13 @@
       "reader": "hold",
       "bag": "b0",
       "mode": "sum",
+      "max_error": 0.012
+    },
+    {
+      "op": "bag",
+      "reader": "hold",
+      "bag": "b0",
+      "mode": "sum",
       "max_error": 0.007
     },
     {
